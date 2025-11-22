@@ -61,7 +61,7 @@ namespace SFE_Explorer.ByteModel
         }
         public static long ReadDataEnd(byte[] entry)
         {
-            byte[] buf = entry.Skip(17).Take(8).ToArray();
+            byte[] buf = entry.Skip(17).Take(8).Reverse().ToArray();
             return BitConverter.ToInt64(buf, 0);
         }
 

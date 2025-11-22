@@ -102,7 +102,6 @@ namespace SFE_Explorer
             while (true)
             {
                 ReadFromSector(sectortowrite, ref buffer);
-
                 if (buffer[0] != 0)
                 {
                     dataend = SFEStruct.ReadDataEnd(buffer);
