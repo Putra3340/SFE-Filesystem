@@ -164,7 +164,7 @@ namespace SFE_Explorer
                 using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.ReadWrite))
                 {
                     byte[] buffer = new byte[512]; // Always use new buffer
-                    byte[] writebuffer = new byte[512];
+                    byte[] writebuffer = new byte[1024];
 
                     Array.Clear(buffer, 0, buffer.Length);
                     Array.Clear(writebuffer, 0, writebuffer.Length);

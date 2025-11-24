@@ -82,7 +82,7 @@
             // 
             // btnFormat
             // 
-            btnFormat.Location = new Point(280, 307);
+            btnFormat.Location = new Point(42, 285);
             btnFormat.Name = "btnFormat";
             btnFormat.Size = new Size(180, 58);
             btnFormat.TabIndex = 5;

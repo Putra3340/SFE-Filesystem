@@ -26,5 +26,30 @@ namespace SFE_Explorer.ByteModel
         // Signature and Version
         public static byte[] SIGNATURE = new byte[] { 0x3A,0xB7,0x19,0x4E }; // "SFEH" in ASCII
         public static uint VERSION_1 = 0x00010000; // Version
+
+        public static byte[] Sector1 = null;
+        public static byte[] CreateSFEHeader(long totalBlocks, long usedBlocks)
+        {
+            byte[] header = new byte[SECTOR_SIZE];
+            Array.Clear(header, 0, header.Length);
+            // Signature
+            Array.Copy(SIGNATURE, 0, header, OFFSET_SIGNATURE, SIGNATURE.Length);
+            // Version
+            Array.Copy(BitConverter.GetBytes(VERSION_1), 0, header, OFFSET_VERSION, 4);
+            // Total Blocks
+            Array.Copy(BitConverter.GetBytes((uint)totalBlocks), 0, header, OFFSET_TOTAL_BLOCKS, 4);
+            // Used Blocks
+            Array.Copy(BitConverter.GetBytes((uint)usedBlocks), 0, header, OFFSET_USED_BLOCKS, 4);
+            // Free Blocks
+            Array.Copy(BitConverter.GetBytes((uint)(totalBlocks - usedBlocks)), 0, header, OFFSET_FREE_BLOCKS, 4);
+            // Block Size
+            Array.Copy(BitConverter.GetBytes(BLOCK_SIZE), 0, header, OFFSET_BLOCK_SIZE, 4);
+            // Page Size
+            Array.Copy(BitConverter.GetBytes(PAGE_SIZE), 0, header, OFFSET_PAGE_SIZE, 4);
+            // Sector Size
+            Array.Copy(BitConverter.GetBytes(SECTOR_SIZE), 0, header, OFFSET_SECTOR_SIZE, 4);
+            // Reserved (already zeroed out)
+            return header;
+        }
     }
 }
