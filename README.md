@@ -1,4 +1,4 @@
-# Simple File Environment
+﻿# Simple File Environment
 
 # Header
 - Big Endian
@@ -27,19 +27,16 @@
 - `0x074` - `0x200` - Reserved for future properties
 
 ### Sector 100-5000 File/Folder Structure (We need to set this dynamically)
-- `0x00	` - 1 byte	Type (0x00 = file, 0x01 = folder)
-- `0x01	` - 1 byte	Flags (bitmask: read-only, hidden, system, compressed, encrypted, etc.)
-- `0x02	` - 2 bytes	Permissions (UNIX-like rwx bits or custom)
-- `0x04	` - 8 bytes	Created Timestamp (Unix time)
-- `0x0C	` - 8 bytes	Modified Timestamp (Unix time)
-- `0x14	` - 8 bytes	Accessed Timestamp (Unix time)
-- `0x1C	` - 8 bytes	File Size in Bytes (uint64)
-- `0x24	` - 8 bytes	Start Cluster (first cluster pointer)
-- `0x2C	` - 8 bytes	Parent Folder Sector (to trace hierarchy)
-- `0x34	` - 16 bytes File UUID (for cross-check and unique tracking)
-- `0x44	` - 256 bytes Name (UTF-8, null-terminated, max ~255 chars)
-- `0x144` - 16 bytes Checksum / Hash (MD5/SHA1 partial)
-- `0x154 - 0x1FF` ~ 108 bytes	Reserved (future attributes, ACLs, tags, etc.)
++----------------------+--------+-----------------------------+
+| Field                | Size   | Offset                      |
++----------------------+--------+-----------------------------+
+| Type                 | 1 byte | 0x00                        |
+| Created Timestamp    | 8 bytes| 0x01 → 0x08                |
+| Data Pointer         | 8 bytes| 0x09 → 0x10                |
+| Name (UTF-8 padded)  |256 bytes| 0x11 → 0x110 (decimal 17→272) |
+| Reserved Padding     | rest   | up to 512 bytes             |
++----------------------+--------+-----------------------------+
+
 
 ### Sector 5000-10000 Trash Audit
 - `0x00` - 16 bytes	Original File UUID

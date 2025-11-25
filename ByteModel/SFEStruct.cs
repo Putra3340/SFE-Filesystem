@@ -32,6 +32,41 @@ namespace SFE_Explorer.ByteModel
             header = header.Concat(Pad(header.Length)).ToArray(); // Pad to 512 bytes
             return header;
         }
+        public static byte[] CreateFileEntry(string name, long dataabsolute, long dataendabsolute, bool isFolder = false)
+        {
+            byte[] fileEntry = new byte[] { isFolder ? (byte)0x02 : (byte)0x01 }; // File/Folder type
+            long currentepoch = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
+            fileEntry = fileEntry.Concat(ToBigEndian(currentepoch)).ToArray(); // Created time
+            fileEntry = fileEntry.Concat(ToBigEndian(dataabsolute)).ToArray(); // Data pointer
+            fileEntry = fileEntry.Concat(ToBigEndian(dataendabsolute)).ToArray(); // Data End pointer
+
+            byte[] nameBytes = Encoding.UTF8.GetBytes(name);
+
+            // Ensure exactly 256 bytes
+            byte[] paddedName = new byte[256];
+            int copyLen = Math.Min(nameBytes.Length, 256);
+            Buffer.BlockCopy(nameBytes, 0, paddedName, 0, copyLen);
+
+            fileEntry = fileEntry.Concat(paddedName).ToArray(); // File name field
+
+            fileEntry = fileEntry.Concat(Pad(fileEntry.Length)).ToArray(); // Pad to 512 bytes
+            return fileEntry;
+        }
+
+        public static long ReadDataStart(byte[] entry)
+        {
+            byte[] buf = entry.Skip(9).Take(8).ToArray();
+            return BitConverter.ToInt64(buf, 0);
+        }
+        public static long ReadDataEnd(byte[] entry)
+        {
+            byte[] buf = entry.Skip(17).Take(8).ToArray();
+            return BitConverter.ToInt64(buf, 0);
+        }
+
+
+
         public static bool IsSFEHeader(byte[] sector)
         {
             if (sector.Length < 4) return false;

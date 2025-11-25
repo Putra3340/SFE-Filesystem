@@ -34,6 +34,8 @@
             btn_prev = new Button();
             btn_next = new Button();
             lbl_paging = new Label();
+            textBox1 = new TextBox();
+            button1 = new Button();
             SuspendLayout();
             // 
             // txtOutput
@@ -67,7 +69,7 @@
             // 
             // btn_prev
             // 
-            btn_prev.Location = new Point(453, 525);
+            btn_prev.Location = new Point(367, 525);
             btn_prev.Name = "btn_prev";
             btn_prev.Size = new Size(75, 23);
             btn_prev.TabIndex = 7;
@@ -77,7 +79,7 @@
             // 
             // btn_next
             // 
-            btn_next.Location = new Point(683, 525);
+            btn_next.Location = new Point(566, 525);
             btn_next.Name = "btn_next";
             btn_next.Size = new Size(75, 23);
             btn_next.TabIndex = 8;
@@ -88,17 +90,38 @@
             // lbl_paging
             // 
             lbl_paging.AutoSize = true;
-            lbl_paging.Location = new Point(571, 528);
+            lbl_paging.Location = new Point(470, 529);
             lbl_paging.Name = "lbl_paging";
             lbl_paging.Size = new Size(66, 15);
             lbl_paging.TabIndex = 9;
             lbl_paging.Text = "0 of 696969";
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(667, 525);
+            textBox1.Name = "textBox1";
+            textBox1.PlaceholderText = "Sectors";
+            textBox1.Size = new Size(100, 23);
+            textBox1.TabIndex = 10;
+            textBox1.TextChanged += textBox1_TextChanged;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(12, 57);
+            button1.Name = "button1";
+            button1.Size = new Size(75, 23);
+            button1.TabIndex = 11;
+            button1.Text = "CreateNewFile";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click_1;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(884, 564);
+            Controls.Add(button1);
+            Controls.Add(textBox1);
             Controls.Add(lbl_paging);
             Controls.Add(btn_next);
             Controls.Add(btn_prev);
@@ -118,5 +141,7 @@
         private Button btn_prev;
         private Button btn_next;
         private Label lbl_paging;
+        private TextBox textBox1;
+        private Button button1;
     }
 }

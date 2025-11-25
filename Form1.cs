@@ -13,7 +13,7 @@ namespace SFE_Explorer
             button1_Click();
             //_ = RealtimeReading();
         }
-        
+
         private void btnFormat_Click(object sender, EventArgs e)
         {
             var result = MessageBox.Show(
@@ -77,7 +77,7 @@ namespace SFE_Explorer
             lbl_paging.Text = sectorpage.ToString() + $" of {WDisk.TotalSectors}";
 
             //WDisk.Read(sectorpage * SFEStruct.SECTOR_SIZE, ref buffer);
-            WDisk.ReadFromSector(sectorpage,ref buffer);
+            WDisk.ReadFromSector(sectorpage, ref buffer);
 
             txtOutput.Text = FormatBuffer(buffer, sectorpage);
         }
@@ -103,6 +103,26 @@ namespace SFE_Explorer
                 formatted[i / 16] = $"{i + (SFEStruct.SECTOR_SIZE * multiplier):X8}  {hex,-47}  {ascii}";
             }
             return string.Join(Environment.NewLine, formatted);
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            byte[] buffer = new byte[SFEStruct.SECTOR_SIZE];
+            long sectorpage = long.Parse(textBox1.Text);
+
+            // Update Page
+            lbl_paging.Text = sectorpage.ToString() + $" of {WDisk.TotalSectors}";
+
+            //WDisk.Read(sectorpage * SFEStruct.SECTOR_SIZE, ref buffer);
+            WDisk.ReadFromSector(sectorpage, ref buffer);
+
+            txtOutput.Text = FormatBuffer(buffer, sectorpage);
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            byte[] data = File.ReadAllBytes("datatest.txt");
+            WDisk.CreateNewFile("datatest.txt", data);
         }
     }
 }
