@@ -71,5 +71,32 @@ namespace SFE_Explorer.Utils
                 return geometry.DiskSize;
             }
         }
+        public static long GetDynamicVhdTotalSectors(string path)
+        {
+            var fs = WDisk.fs;
+            const int FooterSize = 512;
+
+                // Read footer (always the last 512 bytes)
+                fs.Seek(-FooterSize, SeekOrigin.End);
+
+                byte[] footer = new byte[FooterSize];
+                fs.ReadExactly(footer);
+
+                long currentSize = ReadBigEndianInt64(footer, 0x28); // CurrentSize offset
+
+                return currentSize / 512;
+        }
+
+        private static long ReadBigEndianInt64(byte[] buf, int offset)
+        {
+            byte[] temp = new byte[8];
+            Buffer.BlockCopy(buf, offset, temp, 0, 8);
+
+            if (BitConverter.IsLittleEndian)
+                Array.Reverse(temp);
+
+            return BitConverter.ToInt64(temp, 0);
+        }
+
     }
 }

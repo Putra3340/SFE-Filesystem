@@ -28,104 +28,67 @@
         /// </summary>
         private void InitializeComponent()
         {
-            cbDisks = new ComboBox();
-            btnRead = new Button();
-            btnWrite = new Button();
             txtOutput = new TextBox();
-            txtInput = new TextBox();
-            btnFormat = new Button();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            btn_format = new Button();
+            btn_refresh = new Button();
+            btn_prev = new Button();
+            btn_next = new Button();
             lbl_paging = new Label();
             SuspendLayout();
             // 
-            // cbDisks
-            // 
-            cbDisks.FormattingEnabled = true;
-            cbDisks.Location = new Point(42, 37);
-            cbDisks.Name = "cbDisks";
-            cbDisks.Size = new Size(340, 23);
-            cbDisks.TabIndex = 0;
-            // 
-            // btnRead
-            // 
-            btnRead.Location = new Point(151, 208);
-            btnRead.Name = "btnRead";
-            btnRead.Size = new Size(75, 23);
-            btnRead.TabIndex = 1;
-            btnRead.Text = "Read";
-            btnRead.UseVisualStyleBackColor = true;
-            // 
-            // btnWrite
-            // 
-            btnWrite.Location = new Point(266, 208);
-            btnWrite.Name = "btnWrite";
-            btnWrite.Size = new Size(75, 23);
-            btnWrite.TabIndex = 2;
-            btnWrite.Text = "Write";
-            btnWrite.UseVisualStyleBackColor = true;
-            // 
             // txtOutput
             // 
-            txtOutput.Location = new Point(523, 12);
+            txtOutput.Location = new Point(271, 12);
             txtOutput.Multiline = true;
             txtOutput.Name = "txtOutput";
             txtOutput.ReadOnly = true;
-            txtOutput.Size = new Size(590, 386);
+            txtOutput.Size = new Size(590, 491);
             txtOutput.TabIndex = 3;
             // 
-            // txtInput
+            // btn_format
             // 
-            txtInput.Location = new Point(42, 100);
-            txtInput.Name = "txtInput";
-            txtInput.Size = new Size(100, 23);
-            txtInput.TabIndex = 4;
+            btn_format.Location = new Point(12, 12);
+            btn_format.Name = "btn_format";
+            btn_format.Size = new Size(106, 39);
+            btn_format.TabIndex = 5;
+            btn_format.Text = "Write Header";
+            btn_format.UseVisualStyleBackColor = true;
+            btn_format.Click += btnFormat_Click;
             // 
-            // btnFormat
+            // btn_refresh
             // 
-            btnFormat.Location = new Point(42, 285);
-            btnFormat.Name = "btnFormat";
-            btnFormat.Size = new Size(180, 58);
-            btnFormat.TabIndex = 5;
-            btnFormat.Text = "Format Sector 1";
-            btnFormat.UseVisualStyleBackColor = true;
-            btnFormat.Click += btnFormat_Click;
+            btn_refresh.Location = new Point(271, 525);
+            btn_refresh.Name = "btn_refresh";
+            btn_refresh.Size = new Size(75, 23);
+            btn_refresh.TabIndex = 6;
+            btn_refresh.Text = "Refresh";
+            btn_refresh.UseVisualStyleBackColor = true;
+            btn_refresh.Click += button1_Click;
             // 
-            // button1
+            // btn_prev
             // 
-            button1.Location = new Point(523, 415);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 6;
-            button1.Text = "Refresh";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            btn_prev.Location = new Point(453, 525);
+            btn_prev.Name = "btn_prev";
+            btn_prev.Size = new Size(75, 23);
+            btn_prev.TabIndex = 7;
+            btn_prev.Text = "Previous";
+            btn_prev.UseVisualStyleBackColor = true;
+            btn_prev.Click += button2_Click_1;
             // 
-            // button2
+            // btn_next
             // 
-            button2.Location = new Point(726, 415);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 7;
-            button2.Text = "Previous";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click_1;
-            // 
-            // button3
-            // 
-            button3.Location = new Point(935, 415);
-            button3.Name = "button3";
-            button3.Size = new Size(75, 23);
-            button3.TabIndex = 8;
-            button3.Text = "Next";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += button3_Click;
+            btn_next.Location = new Point(683, 525);
+            btn_next.Name = "btn_next";
+            btn_next.Size = new Size(75, 23);
+            btn_next.TabIndex = 8;
+            btn_next.Text = "Next";
+            btn_next.UseVisualStyleBackColor = true;
+            btn_next.Click += button3_Click;
             // 
             // lbl_paging
             // 
             lbl_paging.AutoSize = true;
-            lbl_paging.Location = new Point(834, 419);
+            lbl_paging.Location = new Point(571, 528);
             lbl_paging.Name = "lbl_paging";
             lbl_paging.Size = new Size(66, 15);
             lbl_paging.TabIndex = 9;
@@ -135,17 +98,13 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1125, 450);
+            ClientSize = new Size(884, 564);
             Controls.Add(lbl_paging);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(btnFormat);
-            Controls.Add(txtInput);
+            Controls.Add(btn_next);
+            Controls.Add(btn_prev);
+            Controls.Add(btn_refresh);
+            Controls.Add(btn_format);
             Controls.Add(txtOutput);
-            Controls.Add(btnWrite);
-            Controls.Add(btnRead);
-            Controls.Add(cbDisks);
             Name = "Form1";
             Text = "Form1";
             ResumeLayout(false);
@@ -153,16 +112,11 @@
         }
 
         #endregion
-
-        private ComboBox cbDisks;
-        private Button btnRead;
-        private Button btnWrite;
         private TextBox txtOutput;
-        private TextBox txtInput;
-        private Button btnFormat;
-        private Button button1;
-        private Button button2;
-        private Button button3;
+        private Button btn_format;
+        private Button btn_refresh;
+        private Button btn_prev;
+        private Button btn_next;
         private Label lbl_paging;
     }
 }

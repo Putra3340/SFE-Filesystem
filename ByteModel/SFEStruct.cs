@@ -9,9 +9,13 @@ namespace SFE_Explorer.ByteModel
     public static class SFEStruct
     {
         public static int SECTOR_SIZE = 512;
-        public static long FileOffset = SECTOR_SIZE * 1000;  // File/folder starts at sector 1000
-        public static long TrashOffset = SECTOR_SIZE * 5000;  // Trash starts at sector 5000 (idk if this right calculation)
-        public static long DataOffset = SECTOR_SIZE * 10000;  // File data starts at sector 10000
+
+        public static int FILE_SECTORS_LOCATION = 100; // File starts at sector 100
+        public static long FileOffset = FILE_SECTORS_LOCATION * SECTOR_SIZE; // File Offset in bytes
+        public static int TRASH_SECTORS_LOCATION = 5000; // Trash starts at sector 5000
+        public static long TrashOffset = TRASH_SECTORS_LOCATION * SECTOR_SIZE; // Trash Offset in bytes
+        public static int DATA_SECTORS_LOCATION = 10000; // Data starts at sector 10000
+        public static long DataOffset = DATA_SECTORS_LOCATION * SECTOR_SIZE; // Data Offset in bytes
 
         // Signature and Version
         public static byte[] SIGNATURE = new byte[] { 0x3A,0xB7,0x19,0x4E };
@@ -20,12 +24,12 @@ namespace SFE_Explorer.ByteModel
         public static byte[] CreateSFEHeader(long totalSectors = 0, long freeSectors = 0)
         {
             byte[] header = SIGNATURE; // Signature - 4 bytes
-            header = header.Concat(BitConverter.GetBytes((long)totalSectors)).ToArray(); // Total Sectors - 8 bytes
-            header = header.Concat(BitConverter.GetBytes((long)freeSectors)).ToArray(); // Total Sectors - 8 bytes
-            header = header.Concat(BitConverter.GetBytes((long)TrashOffset)).ToArray(); // Trash Pointer - 8 bytes
-            header = header.Concat(BitConverter.GetBytes((long)FileOffset)).ToArray(); // File Pointer - 8 bytes
-            header = header.Concat(BitConverter.GetBytes((long)DataOffset)).ToArray(); // Data Pointer - 8 bytes
-            header = header.Concat(new byte[SECTOR_SIZE - header.Length]).ToArray(); // Pad to 512 bytes
+            header = header.Concat(ToBigEndian(totalSectors)).ToArray(); // Total Sectors - 8 bytes
+            header = header.Concat(ToBigEndian(freeSectors)).ToArray(); // Total Sectors - 8 bytes TODO: Calculate free sectors
+            header = header.Concat(ToBigEndian(TrashOffset)).ToArray(); // Trash Pointer - 8 bytes
+            header = header.Concat(ToBigEndian(FileOffset)).ToArray(); // File Pointer - 8 bytes
+            header = header.Concat(ToBigEndian(DataOffset)).ToArray(); // Data Pointer - 8 bytes
+            header = header.Concat(Pad(header.Length)).ToArray(); // Pad to 512 bytes
             return header;
         }
         public static bool IsSFEHeader(byte[] sector)
@@ -36,6 +40,19 @@ namespace SFE_Explorer.ByteModel
                 if (sector[i] != SIGNATURE[i]) return false;
             }
             return true;
+        }
+        public static byte[] ToBigEndian(long value)
+        {
+            byte[] temp = BitConverter.GetBytes(value);
+            if (BitConverter.IsLittleEndian)
+                Array.Reverse(temp);
+            return temp;
+        }
+        public static byte[] Pad(int length)
+        {
+            int pad = SECTOR_SIZE - length;
+            byte[] fill = Enumerable.Repeat((byte)0xFF, pad).ToArray();
+            return fill;
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using SFE_Explorer.ByteModel;
+using SFE_Explorer.Utils;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,11 +11,13 @@ namespace SFE_Explorer
     {
         public static FileStream fs = null;
         public static string fsPath = string.Empty;
+        public static long TotalSectors = 0;
         public static void Initialize(string fspath = "TestDisk/test.vhd")
         {
             if (fs != null)
                 throw new Exception("FileStream already initialized!!, use Reinitialize Instead");
             fs = new FileStream(fspath, FileMode.Open, FileAccess.ReadWrite);
+            TotalSectors = DiskHelper.GetDynamicVhdTotalSectors(WDisk.fsPath);
             fsPath = fspath;
         }
         public static void Reinitialize(string fspath)
@@ -26,6 +29,7 @@ namespace SFE_Explorer
                 fs.Dispose();
             }
             fs = new FileStream(fspath, FileMode.Open, FileAccess.ReadWrite);
+            TotalSectors = DiskHelper.GetDynamicVhdTotalSectors(WDisk.fsPath);
             fsPath = fspath;
         }
         public static void Write(long from, byte[] buffer)

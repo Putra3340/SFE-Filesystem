@@ -3,7 +3,7 @@
 # Header
 - Big Endian
 
-### Sector 1 - Signature, Sector Data, Offset, etc
+### Sector 0 - Signature, Sector Data, Offset, etc
 
 - `0x000` - SFE Signature `0x3A 0xB7 0x19 0x4E` 0x3A0xB7194E
 - `0x004` - Total Sectors (64 bit Unsigned Int)
@@ -13,7 +13,7 @@
 - `0x104` - Start Data Location (64 bit Sector Pointer)
 - `0x144 - 0x200` - Reserved
 
-### Sector 2 - Disk Properties
+### Sector 0 - Disk Properties
 
 - `0x000` - Disk Label (UTF-8, 64 bytes)
 - `0x040` - Disk UUID (16 bytes)
@@ -26,7 +26,7 @@
 - `0x070` - Flags/Feature Bits (32-bit)
 - `0x074` - `0x200` - Reserved for future properties
 
-### Sector 1000-5000 File/Folder Structure (We need to set this dynamically)
+### Sector 100-5000 File/Folder Structure (We need to set this dynamically)
 - `0x00	` - 1 byte	Type (0x00 = file, 0x01 = folder)
 - `0x01	` - 1 byte	Flags (bitmask: read-only, hidden, system, compressed, encrypted, etc.)
 - `0x02	` - 2 bytes	Permissions (UNIX-like rwx bits or custom)
@@ -41,7 +41,7 @@
 - `0x144` - 16 bytes Checksum / Hash (MD5/SHA1 partial)
 - `0x154 - 0x1FF` ~ 108 bytes	Reserved (future attributes, ACLs, tags, etc.)
 
-### Sector 5000-7000 Trash Audit
+### Sector 5000-10000 Trash Audit
 - `0x00` - 16 bytes	Original File UUID
 - `0x10` - 256 bytes Original Name
 - `0x110` - 8 bytes	Original Size
@@ -49,6 +49,5 @@
 - `0x120` - 8 bytes	Start Cluster (for recovery)
 - `0x128 - 0x1FF` Reserved
 
-### Sector 7000-10000 Unknown
 
 ### Sector 10000-End File Data

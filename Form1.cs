@@ -33,7 +33,7 @@ namespace SFE_Explorer
 
             try
             {
-                WDisk.Write(0, SFEStruct.CreateSFEHeader());
+                WDisk.WriteFromSector(0, SFEStruct.CreateSFEHeader(WDisk.TotalSectors));
                 MessageBox.Show("Sector written successfully!");
             }
             catch (Exception ex)
@@ -48,7 +48,7 @@ namespace SFE_Explorer
             long sectorpage = long.Parse(lbl_paging.Text.Split(" of")[0]) + 1; // Next
 
             // Update Page
-            lbl_paging.Text = sectorpage.ToString();
+            lbl_paging.Text = sectorpage.ToString() + $" of {WDisk.TotalSectors}";
 
             //WDisk.Read(sectorpage * SFEStruct.SECTOR_SIZE, ref buffer);
             WDisk.ReadFromSector(sectorpage, ref buffer);
@@ -61,7 +61,7 @@ namespace SFE_Explorer
             long sectorpage = long.Parse(lbl_paging.Text.Split(" of")[0]) - 1; // Previous
 
             // Update Page
-            lbl_paging.Text = sectorpage.ToString();
+            lbl_paging.Text = sectorpage.ToString() + $" of {WDisk.TotalSectors}";
 
             //WDisk.Read(sectorpage * SFEStruct.SECTOR_SIZE, ref buffer);
             WDisk.ReadFromSector(sectorpage, ref buffer);
@@ -74,7 +74,7 @@ namespace SFE_Explorer
             long sectorpage = long.Parse(lbl_paging.Text.Split(" of")[0]); // Current
 
             // Update Page
-            lbl_paging.Text = sectorpage.ToString();
+            lbl_paging.Text = sectorpage.ToString() + $" of {WDisk.TotalSectors}";
 
             //WDisk.Read(sectorpage * SFEStruct.SECTOR_SIZE, ref buffer);
             WDisk.ReadFromSector(sectorpage,ref buffer);
