@@ -34,6 +34,10 @@
             txtOutput = new TextBox();
             txtInput = new TextBox();
             btnFormat = new Button();
+            button1 = new Button();
+            button2 = new Button();
+            button3 = new Button();
+            lbl_paging = new Label();
             SuspendLayout();
             // 
             // cbDisks
@@ -68,7 +72,7 @@
             txtOutput.Multiline = true;
             txtOutput.Name = "txtOutput";
             txtOutput.ReadOnly = true;
-            txtOutput.Size = new Size(590, 426);
+            txtOutput.Size = new Size(590, 386);
             txtOutput.TabIndex = 3;
             // 
             // txtInput
@@ -88,11 +92,54 @@
             btnFormat.UseVisualStyleBackColor = true;
             btnFormat.Click += btnFormat_Click;
             // 
+            // button1
+            // 
+            button1.Location = new Point(523, 415);
+            button1.Name = "button1";
+            button1.Size = new Size(75, 23);
+            button1.TabIndex = 6;
+            button1.Text = "Refresh";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(726, 415);
+            button2.Name = "button2";
+            button2.Size = new Size(75, 23);
+            button2.TabIndex = 7;
+            button2.Text = "Previous";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click_1;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(935, 415);
+            button3.Name = "button3";
+            button3.Size = new Size(75, 23);
+            button3.TabIndex = 8;
+            button3.Text = "Next";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
+            // lbl_paging
+            // 
+            lbl_paging.AutoSize = true;
+            lbl_paging.Location = new Point(834, 419);
+            lbl_paging.Name = "lbl_paging";
+            lbl_paging.Size = new Size(66, 15);
+            lbl_paging.TabIndex = 9;
+            lbl_paging.Text = "0 of 696969";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1125, 450);
+            Controls.Add(lbl_paging);
+            Controls.Add(button3);
+            Controls.Add(button2);
+            Controls.Add(button1);
             Controls.Add(btnFormat);
             Controls.Add(txtInput);
             Controls.Add(txtOutput);
@@ -113,5 +160,9 @@
         private TextBox txtOutput;
         private TextBox txtInput;
         private Button btnFormat;
+        private Button button1;
+        private Button button2;
+        private Button button3;
+        private Label lbl_paging;
     }
 }
