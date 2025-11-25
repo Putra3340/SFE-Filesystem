@@ -55,7 +55,6 @@ namespace SFE_Explorer.Utils
         const uint FILE_SHARE_WRITE = 2;
         const uint IOCTL_DISK_GET_DRIVE_GEOMETRY = 0x00070000;
 
-
         public static long GetDiskSize(string devicePath)
         {
             using (SafeFileHandle handle = CreateFile(devicePath, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE,

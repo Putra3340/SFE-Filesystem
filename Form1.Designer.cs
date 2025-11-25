@@ -52,7 +52,6 @@
             btnRead.TabIndex = 1;
             btnRead.Text = "Read";
             btnRead.UseVisualStyleBackColor = true;
-            btnRead.Click += btnRead_Click;
             // 
             // btnWrite
             // 
@@ -62,7 +61,6 @@
             btnWrite.TabIndex = 2;
             btnWrite.Text = "Write";
             btnWrite.UseVisualStyleBackColor = true;
-            btnWrite.Click += btnWrite_Click;
             // 
             // txtOutput
             // 

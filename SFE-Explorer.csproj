@@ -13,4 +13,10 @@
     <PackageReference Include="System.Management" Version="9.0.9" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="TestDisk\test.vhd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
